@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Willing Borrower • 60 or Fewer Days Past Due • Call Flow (Revised)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Lato:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #23303a;
+      --muted: #5e6b76;
+      --accent: #1f8fe5;
+      --bg: #f7f9fb;
+      --card: #ffffff;
+      --ok: #2ecc71;
+      --warn: #f39c12;
+      --radius: 12px;
+      --shadow: 0 6px 18px rgba(0, 0, 0, .06)
+    }
+    * { box-sizing: border-box }
+    body { font-family: 'Lato', sans-serif; line-height: 1.55; margin: 0; background: var(--bg); color: var(--ink) }
+    header { padding: 28px 20px 8px }
+    h1 { font-family: 'Montserrat', sans-serif; margin: 0 0 10px; font-size: 24px; color: var(--ink) }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px 44px }
+    .card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; margin: 14px 0 }
+    .instructions { background: #eaf5ff; border-left: 6px solid var(--accent) }
+    details { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); margin: 12px 0; overflow: hidden }
+    summary { padding: 14px 16px; font-weight: 700; cursor: pointer; color: var(--ink) }
+    .sect { padding: 0 16px 16px }
+    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #e8f4fd; color: #1667b1; margin-left: 8px }
+    .row { display: grid; grid-template-columns: 1fr; gap: 12px }
+    .row>div { background: #f3f7fb; border-radius: 10px; padding: 10px }
+    .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em }
+    .agent { font-weight: 600 }
+    .borrower { font-style: italic }
+    .note { font-size: 13px; color: var(--muted) }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px }
+    input { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #d9e3ec; background: #fff; font: inherit }
+    .btn { appearance: none; border: 0; border-radius: 10px; padding: 10px 14px; font-weight: 700; background: var(--accent); color: #fff; cursor: pointer }
+    .btn.secondary { background: #e9eff7; color: #1b3b55 }
+    .callout { border-left: 5px solid var(--accent); background: #eaf5ff; padding: 12px 14px; border-radius: 10px; margin: 10px 0 }
+    .warn { border-left: 5px solid var(--warn); background: #fff6e6 }
+    .ok { border-left: 5px solid var(--ok); background: #eafaf0 }
+    .coach { border-left: 8px solid var(--accent); padding: 22px }
+    .coach h2 { font-family: 'Montserrat', sans-serif; font-size: 22px; margin: 0 0 8px; color: var(--ink) }
+    .coach li { font-size: 18px; line-height: 1.4; margin: 8px 0 }
+    .simple-steps { margin: 10px 0 0 18px }
+    .simple-steps li { margin: 6px 0 }
+    .banner { font-weight: 800; font-size: 24px }
+    .center-actions { display: flex; gap: 8px; justify-content: center; margin-top: 12px }
+    #progress-fill { background: var(--accent) }
+    .badge.good { background:#eafaf0; color:#1c7c43 }
+    .badge.warn { background:#fff6e6; color:#9a6208 }
+  </style>
+</head>
+<body>
+
+  <header class="wrap">
+    <h1>🧭 Willing Borrower – 60 or Fewer Days Past Due</h1>
+    <div class="card instructions">
+      <p>This mock auto collections call flow involves a willing borrower who is 60 or fewer days past due. The interactive features allow you to plug in different amounts to simulate a real borrower interaction.</p>
+      <p><strong>How to use this call flow:</strong></p>
+      <ol class="simple-steps">
+        <li>Enter <strong>Days Past Due</strong> and dollar amounts in <em>Quick Fill</em>.</li>
+        <li>Click <strong>Apply</strong> to insert those values into the script below.</li>
+        <li>Open each step and read the <strong>Agent</strong> lines as written. Choose the sub-branch that matches the borrower’s reply.</li>
+        <li>Once you have a commitment, schedule the payment and document the plan.</li>
+      </ol>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Negotiation Panel -->
+    <div id="negotiation-banner" class="card instructions"><strong class="banner">Negotiation</strong></div>
+    <details id="negotiation-details" open>
+      <summary>2) Borrower: “I can make one regular payment of $<span data-token='FIRST'>500</span>.”</summary>
+      <div class="sect">
+        
+<div class="sect">
+  <div class="agent">
+    "That’s great Mr./Ms. Customer, that $<span data-token='FIRST'>500</span> will reduce your past-due balance to $<span data-token='REMAIN'>300</span> and bring your delinquency down to <span data-token='DPD_AFTER'>16</span> days past due. Let’s work on a plan to resolve your remaining balance — when can you pay again?"
+  </div>
+
+  <details>
+    <summary>Borrower: “I’m just trying to keep up with my regular monthly payments for now.”</summary>
+    <div class="sect">
+      <div class="agent">
+        "I certainly understand. What I’d like to do is derive a custom plan for your situation to resolve your past-due balance and give you some peace of mind. If you don’t mind me asking, what caused you to fall behind?"
+      </div>
+    </div>
+  </details>
+
+  <details>
+    <summary>Borrower: “I lost my job.”</summary>
+    <div class="sect">
+      <div class="agent">"Thanks for sharing — I’ve worked with many customers in the same situation. Are you currently receiving any income?"</div>
+    </div>
+  </details>
+
+  <details>
+    <summary>Borrower: “Yes, I receive unemployment income.”</summary>
+    <div class="sect">
+      <div class="agent">"I’d like to provide you with a path to getting back on track. If you don’t mind me asking, when do you receive unemployment income, and approximately how much is it?"</div>
+    </div>
+  </details>
+
+  <details>
+    <summary>Borrower: “I get $500/week on Friday.”</summary>
+    <div class="sect">
+      <div class="agent">"Great — today is Tuesday, so you’ll get paid again this Friday, correct?"</div>
+    </div>
+  </details>
+
+  <details>
+    <summary>Borrower: “Yes, but this $500 payment is already stretching me thin.”</summary>
+    <div class="sect">
+      <div class="agent">"I understand. Do you have any alternate sources of income or anyone else in the household contributing?"</div>
+    </div>
+  </details>
+
+  <details>
+    <summary>Borrower: “No, it’s just me.”</summary>
+    <div class="sect">
+      <div class="agent">"Okay, I understand. Could you make the $<span data-token='REMAIN'>300</span> payment the following Friday instead? At that point, you'll be about 25 days past due with another payment approaching."</div>
+    </div>
+  </details>
+
+  <details>
+    <summary>Borrower: “Yes, I can make the $300 next Friday.”</summary>
+    <div class="sect">
+      <div class="agent">"Great! Let’s go ahead and schedule that today so it’s taken care of. That way, you don’t have to worry about calling in or doing it online."</div>
+    </div>
+  </details>
+</div>
+
+
+        <details>
+          <summary>Borrower: “I can pay again this Friday.”</summary>
+          <div class="sect">
+            <div class="agent">"Perfect, let’s schedule that second payment for Friday to bring your account current. Are those funds guaranteed to be in your account?"</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>Borrower: “Can I split it into two payments?”</summary>
+          <div class="sect">
+            <div class="agent">"Yes, let’s divide the $<span data-token='REMAIN'>300</span> into two smaller payments. What dates work best for you to complete them?"</div>
+            <div class="callout ok"><strong>Agent Tip:</strong> Confirm exact dates and amounts for each partial. Prioritize the soonest available option.</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>Borrower: “I’m not sure when I can pay the rest.”</summary>
+          <div class="sect">
+            <div class="agent">"That’s okay — let’s at least plan a follow-up to check back in. What day works best for you to revisit the remaining balance?"</div>
+            <div class="callout warn"><strong>Agent Reminder:</strong> Document the plan clearly and set a reminder to follow up.</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>Borrower: “Can I wait until my next paycheck?”</summary>
+          <div class="sect">
+            <div class="agent">"Of course — when are you expecting to be paid? I’ll schedule a follow-up for that day to check in and help you resolve the rest."</div>
+          </div>
+        </details>
+      </div>
+    </details>
+  </main>
+
+<script>
+(function(){
+  const map = {
+    DPD: document.querySelectorAll('[data-token="DPD"]'),
+    TOTAL: document.querySelectorAll('[data-token="TOTAL"]'),
+    FIRST: document.querySelectorAll('[data-token="FIRST"]'),
+    REMAIN: document.querySelectorAll('[data-token="REMAIN"]'),
+    DAY: document.querySelectorAll('[data-token="DAY"]'),
+    DPD_AFTER: document.querySelectorAll('[data-token="DPD_AFTER"]')
+  };
+  function getVal(id, fallback){
+    const node = document.getElementById(id);
+    if(!node) return fallback;
+    const v = (node.value||'').trim();
+    return v!=='' ? v : fallback;
+  }
+  function toNum(v){ const n = Number(v); return Number.isFinite(n) ? n : 0; }
+  function apply(){
+    const dpd0 = Math.max(0, Math.floor(toNum(getVal('v-dpd','0'))));
+    const totalN = Math.max(0, toNum(getVal('v-total','0')));
+    const firstN = Math.max(0, toNum(getVal('v-first','0')));
+    const remainInput = getVal('v-remaining','');
+    const remainN = remainInput !== '' ? Math.max(0, toNum(remainInput)) : Math.max(0, totalN - firstN);
+    const day = getVal('v-day','Friday');
+
+    let dpdAfter;
+    if (firstN >= totalN && totalN > 0) {
+      dpdAfter = Math.max(0, dpd0 - 29);
+    } else {
+      const denom = Math.max(1, totalN);
+      dpdAfter = Math.max(0, Math.round(dpd0 * (remainN / denom)));
+    }
+
+    map.DPD.forEach(el=>el.textContent = dpd0.toString());
+    map.TOTAL.forEach(el=>el.textContent = totalN.toString());
+    map.FIRST.forEach(el=>el.textContent = firstN.toString());
+    map.REMAIN.forEach(el=>el.textContent = remainN.toString());
+    map.DAY.forEach(el=>el.textContent = day);
+    map.DPD_AFTER.forEach(el=>el.textContent = dpdAfter.toString());
+
+    const pctResolved = totalN ? Math.min(100, Math.round(((totalN - remainN) / totalN) * 100)) : 0;
+    const fill = document.getElementById('progress-fill');
+    if (fill) fill.style.width = pctResolved + '%';
+    const badge = document.getElementById('status-badge');
+    const note  = document.getElementById('status-note');
+    if (badge) {
+      badge.classList.remove('good','warn');
+      if (remainN <= 0) { badge.textContent = 'Projected: Current'; badge.classList.add('good'); }
+      else if (dpdAfter < dpd0) { badge.textContent = 'Projected: Closer to Current'; badge.classList.add('good'); }
+      else { badge.textContent = 'No Improvement'; badge.classList.add('warn'); }
+    }
+    if (note) {
+      note.textContent = remainN <= 0
+        ? 'Past-due satisfied by this payment.'
+        : `Past-due remaining after payment: $${remainN.toFixed(2)} (${pctResolved}% resolved).`;
+    }
+
+    const negBanner = document.getElementById('negotiation-banner');
+    const negDetails = document.getElementById('negotiation-details');
+    const hideNegotiation = (remainN <= 0);
+    if (negBanner)  negBanner.style.display  = hideNegotiation ? 'none' : '';
+    if (negDetails) negDetails.style.display = hideNegotiation ? 'none' : '';
+
+    const summaries = Array.from(document.querySelectorAll('summary'));
+    const lostJob = summaries.find(s => (s.textContent||'').trim().startsWith('Borrower: “I lost my job.”'));
+    if (lostJob) { const d = lostJob.closest('details'); if (d) d.removeAttribute('open'); }
+  }
+
+  const applyBtn = document.getElementById('apply');
+  const resetBtn = document.getElementById('reset');
+  if (applyBtn) applyBtn.addEventListener('click', apply);
+  if (resetBtn) resetBtn.addEventListener('click', function(){
+    ['v-dpd','v-total','v-first','v-remaining','v-day','v-agent'].forEach(function(id){
+      const n = document.getElementById(id); if(n) n.value='';
+    });
+    apply();
+  });
+  apply();
+})();
+</script>
+</body>
+</html>
